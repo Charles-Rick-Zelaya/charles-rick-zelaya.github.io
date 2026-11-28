@@ -1,7 +1,7 @@
 # CÔS Concept Store — visual guide
 
 A static, dependency-free website about **CÔS Concept Store** (Plaza Ciudad Nueva, Tegucigalpa, Honduras):
-a concept store that gathers 27 local brands under one roof.
+a concept store that gathers 14 local brands under one roof.
 
 Live at **https://charles-rick-zelaya.github.io/**
 
@@ -13,8 +13,8 @@ to their respective stores.
 - **Intro** — a loading pill fills with real progress, stretches into the navigation dock and lands at the bottom.
 - **Vitrina** — an endless, draggable, curved wall of product tiles (CSS 3D, no WebGL).
 - **Manifesto** — a sentence that lights up word by word as you scroll, with product cut-outs between the words.
-- **Categories** — six panels that scroll sideways on desktop and stack like cards on phones.
-- **Directory** — the 27 stores under the "roof" of the logo; each one opens a sheet with its products.
+- **Categories** — five panels that scroll sideways on desktop and stack like cards on phones.
+- **Directory** — the 14 stores under the "roof" of the logo; each one opens a sheet with its products.
 - **Sorprendeme** — a button in the dock that deals a random product.
 - **Visit** — address, opening hours and a live open/closed status in Honduras time.
 

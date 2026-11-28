@@ -393,7 +393,7 @@
         : `<div class="cat__names" aria-hidden="true">${c.stores.map(id => `<span>${esc(S[id].name)}</span>`).join('')}</div>`;
       return `<article class="cat" style="--i:${i}" data-cat="${c.id}">
         <svg class="cat__roof" aria-hidden="true"><use href="#i-roof"/></svg>
-        <div class="cat__top"><span class="cat__num">${pad2(i + 1)}</span><span>${esc(c.long)}</span><span>${c.stores.length} tiendas</span></div>
+        <div class="cat__top"><span class="cat__num">${pad2(i + 1)}</span><span>${esc(c.long)}</span><span>${c.stores.length} ${c.stores.length === 1 ? 'tienda' : 'tiendas'}</span></div>
         ${art}
         <div class="cat__body"><h3 class="cat__name">${esc(c.name)}</h3><p class="cat__line">${esc(c.line)}</p><ul class="cat__stores">${stores}</ul></div>
       </article>`;
@@ -412,6 +412,8 @@
       const pid = s.products[0];
       return `<button type="button" class="rt${pid ? ' tone-' + P[pid].tone : ''}" style="--i:${i}" data-store="${s.id}" data-cat="${s.cat}" title="${esc(s.name)}" aria-label="${esc(s.name)}">${pid ? `<img src="${src(pid, 400)}" alt="" loading="lazy" decoding="async">` : esc(s.name[0])}</button>`;
     }).join('');
+    // full rows under the roof whatever the store count: 14 -> 7 x 2, 27 -> 9 x 3
+    $('.roof__grid').style.setProperty('--cols', Math.ceil(D.stores.length / (D.stores.length > 20 ? 3 : 2)));
     const chips = [{ id: 'all', name: 'Todas', n: D.stores.length }, ...D.cats.map(c => ({ id: c.id, name: c.name, n: c.stores.length }))];
     const box = $('.filters');
     box.innerHTML = chips.map((c, i) => `<button type="button" class="fchip" data-filter="${c.id}" aria-pressed="${i === 0}">${esc(c.name)} <small>${c.n}</small></button>`).join('');

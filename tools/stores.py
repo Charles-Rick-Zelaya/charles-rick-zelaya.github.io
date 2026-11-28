@@ -3,6 +3,10 @@
 Every fact here comes from the Instagram inventory (see the vault note
 "Tiendas-y-productos"). Copy is in Honduran Spanish (voseo), written about the
 stores in third person so the page never speaks as the store itself.
+
+Store list confirmed by Charles on 2026-11-27: the 14 stores below are the ones
+at CÔS today. Stores that left keep their photos in the source folder; build.py
+skips them.
 """
 
 SITE = {
@@ -15,7 +19,7 @@ SITE = {
     # opening hours, local time (America/Tegucigalpa). day: 0 = domingo
     'hours': {'weekday': [10, 20], 'sunday': [11, 16]},
     'hours_text': [['Lunes a sábado', '10:00 am – 8:00 pm'], ['Domingo', '11:00 am – 4:00 pm']],
-    'brands_phone': '3185-9451',
+    'brands_phone': '9924-1960',
     'updated': 'noviembre 2026',
 }
 
@@ -23,15 +27,13 @@ CATEGORIES = [
     {'id': 'joyeria', 'name': 'Joyería', 'long': 'Joyería y accesorios',
      'line': 'Dorados, perlas y piezas hechas a mano para estrenar hoy.'},
     {'id': 'moda', 'name': 'Moda', 'long': 'Ropa',
-     'line': 'Vestidos, básicos y bodys para armar el look completo.'},
+     'line': 'Looks de semana y bodys para armar el outfit completo.'},
     {'id': 'belleza', 'name': 'Belleza', 'long': 'Belleza, skincare y perfumes',
      'line': 'Skincare, maquillaje y perfumes de las marcas que ya seguís.'},
     {'id': 'hogar', 'name': 'Hogar', 'long': 'Hogar, velas y regalos',
      'line': 'Velas, decoración y regalos para que la casa huela a nuevo.'},
-    {'id': 'ninos', 'name': 'Niños', 'long': 'Niños, juguetes y coleccionables',
-     'line': 'Juguetes para los más pequeños y Funkos para los no tanto.'},
-    {'id': 'hallazgos', 'name': 'Hallazgos', 'long': 'Cámaras, papelería y salud',
-     'line': 'Cámaras instantáneas, papelería bonita y lo que no sabías que buscabas.'},
+    {'id': 'hallazgos', 'name': 'Cámaras', 'long': 'Cámaras instantáneas',
+     'line': 'Instax y Polaroid para que el recuerdo salga en papel, con film y álbumes para guardarlo.'},
 ]
 
 # csv: store name used in productos.csv (None = store without product photos yet)
@@ -61,48 +63,22 @@ STORES = [
      'tagline': 'Accesorios, belleza y marcas de moda',
      'blurb': 'Carteras, lentes y joyas junto a productos de marcas como Rhode, eos, Gisou, Touchland y Lemme.',
      'tags': ['Carteras y crossbody', 'Rhode', 'eos', 'Gisou', 'Lemme']},
-    {'id': 'glamour-shop', 'name': 'Glamour Shop', 'cat': 'joyeria', 'ig': 'glamour.shophn', 'csv': 'Glamour Shop',
-     'tagline': 'Lentes de sol, perfumes y bolsos',
-     'blurb': 'Lentes Ray-Ban, perfumes árabes de Lattafa y Armaf, bolsos y ropa para completar el outfit.',
-     'tags': ['Ray-Ban', 'Lattafa', 'Armaf', 'Bolsos']},
     # ---------------------------------------------------------------- moda
-    {'id': 'shop-alice', 'name': 'Shop Alice', 'cat': 'moda', 'ig': 'shopalicehn', 'csv': 'Shop Alice',
-     'tagline': 'Ropa LOFT y básicos para combinar',
-     'blurb': 'Ropa de mujer de la marca LOFT con precio en lempiras: vestidos, sets y básicos pensados para sacar varios outfits de una sola pieza.',
-     'tags': ['LOFT', 'Vestidos', 'Sets', 'Básicos']},
     {'id': 'mix-and-match', 'name': 'Mix and Match', 'cat': 'moda', 'ig': None, 'csv': 'Mix and Match',
      'tagline': 'Ropa y bodys con asesoría de tallas',
      'blurb': 'Looks resueltos para toda la semana y bodys, con asesoría para dar con tu talla.',
      'tags': ['Looks de semana', 'Bodys', 'Asesoría de tallas']},
-    {'id': 'shabby-chic', 'name': 'Shabby Chic', 'full': 'Shabby Chic Boutique', 'cat': 'moda', 'ig': 'shabbychichn', 'csv': 'Shabby Chic',
-     'tagline': 'Ropa con detalles que se notan',
-     'blurb': 'Camisas bordadas, chaquetas con aplicaciones y vestidos con personalidad.',
-     'tags': ['Chaquetas', 'Camisas bordadas', 'Vestidos']},
-    {'id': 'tall', 'name': 'TALL', 'full': 'TALL · Bodys Colombianos', 'cat': 'moda', 'ig': 'tallhonduras', 'csv': 'TALL',
-     'tagline': 'Bodys colombianos',
-     'blurb': 'Los bodys de la marca colombiana TALL: Second Skin, Body Shaper y medias que estilizan.',
-     'tags': ['Body Second Skin', 'Body Shaper', 'Media Velada']},
     # ---------------------------------------------------------------- belleza
     {'id': 'sisters-shop', 'name': 'Sisters Shop', 'full': 'Sisters Shop HN', 'cat': 'belleza', 'ig': 'sistersshophn_', 'csv': 'Sisters Shop',
      'tagline': 'Belleza y cuidado personal de marca',
      'blurb': 'Maquillaje y cuidado personal de marcas como Lancôme, Clinique, e.l.f. y Moira. Su stand queda entrando, a la izquierda.',
      'tags': ['Lancôme', 'Clinique', 'e.l.f.', 'Moira']},
-    {'id': 'cherrymint', 'name': 'CherryMint', 'full': 'CherryMint by Juliette', 'cat': 'belleza', 'ig': 'cherrymint_hn', 'csv': 'CherryMint',
-     'tagline': 'Skincare y maquillaje importado',
-     'blurb': 'K-beauty y favoritos de skincare: SKIN1004, TIRTIR, Beauty of Joseon, La Roche-Posay y Rare Beauty.',
-     'tags': ['SKIN1004', 'TIRTIR', 'Beauty of Joseon', 'Rare Beauty']},
-    {'id': 'rosae', 'name': 'Rosaë', 'cat': 'belleza', 'ig': None, 'csv': None,
-     'tagline': 'Maquillaje',
-     'blurb': 'Maquillaje con favoritos de e.l.f., como el Halo Glow.',
-     'tags': ['Maquillaje', 'e.l.f.', 'Halo Glow']},
-    {'id': 'beauty-depot', 'name': 'Beauty Depot', 'cat': 'belleza', 'ig': 'beautydepot.oficial', 'csv': None,
-     'tagline': 'Cuidado del cabello',
-     'blurb': 'Tratamientos de hidratación y reparación para el cabello, y shampoo de menta.',
-     'tags': ['Tratamientos capilares', 'Shampoo de menta']},
-    {'id': 'vibes-by-tania', 'name': 'Vibes by Tania', 'cat': 'belleza', 'ig': 'vibesbytania', 'csv': None,
-     'tagline': 'Productos Farmasi',
-     'blurb': 'Belleza y cuidado personal de la marca Farmasi.',
-     'tags': ['Farmasi']},
+    # Nomi was "por confirmar" in the inventory; Charles confirmed it on 2026-11-27.
+    # Copy from its own Instagram bio and posts, read the same day.
+    {'id': 'nomi', 'name': 'Nomi', 'cat': 'belleza', 'ig': 'nomi.hn', 'csv': None,
+     'tagline': 'Skincare coreano',
+     'blurb': 'Una K-beauty boutique con skincare que llega desde Corea: sérums, cremas para la barrera de la piel, protector solar y parches para ojos de marcas como Dr. Althea, Numbuzin y Round Lab.',
+     'tags': ['Dr. Althea', 'Numbuzin', 'Mixsoon', 'Round Lab', 'AXIS-Y']},
     {'id': 'import-504', 'name': 'Import 504', 'cat': 'belleza', 'ig': 'import504hn', 'csv': 'Import 504',
      'tagline': 'Perfumería de diseñador',
      'blurb': 'Perfumes de diseñador para elegir con calma: Ariana Grande Cloud, Burberry Her, Parfums de Marly Valaya y más.',
@@ -116,62 +92,23 @@ STORES = [
      'tagline': 'Velas de soya 100% hondureñas',
      'blurb': 'Velas de soya artesanales, room sprays, difusores y aceites aromáticos hechos en Honduras.',
      'tags': ['Velas de soya', 'Room sprays', 'Difusores', 'Aceites aromáticos']},
-    {'id': 'candelia', 'name': 'Candelia', 'cat': 'hogar', 'ig': 'candeliahn', 'csv': 'Candelia',
-     'tagline': 'Velas y jabones artesanales',
-     'blurb': 'Velas aromáticas, jabones artesanales y aromatizantes que llegan listos para regalar.',
-     'tags': ['Velas aromáticas', 'Jabones artesanales', 'Aromatizantes']},
     {'id': 'pink-stuff-home', 'name': 'The Pink Stuff Home', 'cat': 'hogar', 'ig': 'pinkstuffhome', 'csv': 'Pink Stuff Home',
      'tagline': 'Limpieza, cocina y organización',
      'blurb': 'The Pink Stuff, esponjas Scrub Daddy, sartenes Caraway y CAROTE, y todo para tener la casa en orden.',
      'tags': ['The Pink Stuff', 'Scrub Daddy', 'Caraway', 'CAROTE']},
-    {'id': 'imperio', 'name': 'Imperio', 'cat': 'hogar', 'ig': 'imperioformen.hn', 'csv': 'Imperio',
-     'tagline': 'Regalos y gadgets para él',
-     'blurb': 'Parrilla, bar y gadgets: vasos con moldes de hielo, grill portátil, Stanley y más ideas para regalarle.',
-     'tags': ['Bar', 'Parrilla', 'Gadgets', 'Stanley']},
-    # ---------------------------------------------------------------- niños
-    {'id': 'nenukitos', 'name': 'Nenukitos', 'cat': 'ninos', 'ig': 'nenukitos_', 'csv': None,
-     'tagline': 'Juguetes para bebés y niños',
-     'blurb': 'Juguetes y regalos para los más pequeños de la casa.',
-     'tags': ['Juguetes', 'Regalos para bebés']},
-    {'id': 'good-stuff', 'name': 'Good Stuff', 'cat': 'ninos', 'ig': 'goodstuffhn', 'csv': None,
-     'tagline': 'Funkos y coleccionables',
-     'blurb': 'Funko Pop de Star Wars y otras sagas para quienes coleccionan en serio.',
-     'tags': ['Funko Pop', 'Star Wars']},
-    # ---------------------------------------------------------------- hallazgos
+    # ---------------------------------------------------------------- cámaras
     {'id': 'instashop', 'name': 'Instashop', 'cat': 'hallazgos', 'ig': 'instashop.hnd', 'csv': None,
      'tagline': 'The Polaroid and Instax Store',
      'blurb': 'Cámaras instantáneas Instax, Polaroid y Kodak, con film, cases y álbumes para guardar el recuerdo.',
      'tags': ['Instax', 'Polaroid', 'Kodak', 'Film y álbumes']},
-    {'id': 'aqua-pink', 'name': 'Aqua Pink', 'cat': 'hallazgos', 'ig': 'aquapinkhn', 'csv': None,
-     'tagline': 'Papelería bonita',
-     'blurb': 'Libretas, planners y lápices para organizarte con estilo.',
-     'tags': ['Libretas', 'Planners', 'Lápices']},
-    {'id': 'dentalia', 'name': 'Dentalia', 'cat': 'hallazgos', 'ig': 'shop.dentalia', 'csv': None,
-     'tagline': 'Dental & Medical Concept Store',
-     'blurb': 'Accesorios para profesionales de la salud: gorros quirúrgicos, lanyards y más.',
-     'tags': ['Gorros quirúrgicos', 'Lanyards']},
 ]
 
 # Display names for products whose CSV description carries notes. key = (csv store, file number)
 NAMES = {
     ('Aromatique', '01'): 'Lámpara calentadora con vela Moon Blossom',
     ('Aromatique', '07'): 'Room & linen sprays',
-    ('Candelia', '01'): 'Vela de calabaza',
-    ('Candelia', '07'): 'Jabones artesanales de hierbas',
-    ('CherryMint', '03'): 'Mask Fit Makeup Fixer',
-    ('CherryMint', '06'): 'Light Reflecting Foundation',
-    ('CherryMint', '07'): 'Madagascar Centella Ampoule Foam',
     ('Galante', '04'): 'Pulsera italiana con perlas y pulsera con medalla',
     ('Galante', '09'): 'Aretes y cadena dorados',
-    ('Glamour Shop', '01'): 'Round Metal RB3447',
-    ('Glamour Shop', '02'): 'Hayaati Al Maleky Eau de Parfum',
-    ('Glamour Shop', '03'): 'The Pride of Armaf Pour Femme',
-    ('Glamour Shop', '06'): 'Lentes de sol negros con dorado',
-    ('Imperio', '01'): 'Classic Stay Chill Beer Pint',
-    ('Imperio', '02'): 'St. Barts Cologne',
-    ('Imperio', '03'): 'Porta-botella de vino Rabbit',
-    ('Imperio', '04'): 'Vasos de roca con moldes de hielo',
-    ('Imperio', '05'): 'Grill portátil de acero',
     ('Import 504', '03'): 'Valaya Eau de Parfum',
     ('Import 504', '04'): 'Her Eau de Parfum',
     ('Mix and Match', '01'): 'Looks de lunes a viernes',
@@ -184,41 +121,26 @@ NAMES = {
     ('PonTlo', '03'): 'Body Lotion Vanilla Cashmere',
     ('PonTlo', '05'): 'Debloat Gummies',
     ('PonTlo', '06'): 'Lip Bliss Mini Lip Oil Set',
-    ('Shop Alice', '01'): 'Top strapless con péplum',
-    ('Shop Alice', '02'): 'Top de un hombro drapeado',
-    ('Shop Alice', '03'): 'Blusa boho con cordones',
-    ('Shop Alice', '04'): 'Barrel Pants',
-    ('Shop Alice', '05'): 'Vestido rojo de satín',
-    ('Shop Alice', '06'): 'Camisola con volantes',
     ('Sisters Shop', '01'): 'Love Steady Liquid Blush',
     ('Soho Shop', '04'): 'Aretes de aro en espiral',
     ('Sol Marino', '01'): 'Anillo dorado de textura fundida',
     ('Sol Marino', '02'): 'Pulsera de perlas con bolitas doradas',
     ('Sol Marino', '05'): 'Brazalete dorado martillado',
     ('Sol Marino', '07'): 'Aretes dorados de caracol',
-    ('TALL', '05'): 'Línea Body Shaper',
-    ('TALL', '07'): 'Bodys en varios colores',
-    ('TALL', '08'): 'Body Manga Larga Second Skin',
-    ('TALL', '09'): 'Body Shaper Strapless',
     ('Zohra', '03'): 'Brazalete dorado de alambres',
 }
 
 # Brand shown on the tile when it differs from what the CSV says. key as above
 BRANDS = {
-    ('Glamour Shop', '06'): 'Ray-Ban',
     ('Pink Stuff Home', '03'): 'O-Cedar',
     ('Pink Stuff Home', '04'): 'The Pink Stuff',
     ('PonTlo', '06'): 'Clarins',
-    ('Shop Alice', '01'): 'LOFT', ('Shop Alice', '02'): 'LOFT', ('Shop Alice', '03'): 'LOFT',
-    ('Shop Alice', '04'): 'LOFT', ('Shop Alice', '06'): 'LOFT',
-    ('Imperio', '03'): 'Rabbit',
 }
 
 # Brands sold at CÔS according to the stores' own posts (used in the brands marquee)
-BRAND_WALL = ['Rhode', 'Ray-Ban', 'Stanley', 'Lancôme', 'Burberry', 'e.l.f.', 'NARS', 'Clinique', 'Carolina Herrera',
-              'SKIN1004', 'TIRTIR', 'eos', 'Gisou', 'Lemme', 'Parfums de Marly', 'Ariana Grande', 'Lattafa', 'Armaf',
-              'Caraway', 'Scrub Daddy', 'The Pink Stuff', 'CAROTE', 'Tommy Bahama', 'TALL', 'LOFT', 'Instax', 'Polaroid',
-              'Funko', 'Rare Beauty', 'Beauty of Joseon', 'La Roche-Posay', 'Touchland', 'Farmasi', 'Moira', 'Truly']
+BRAND_WALL = ['Rhode', 'Lancôme', 'Burberry', 'e.l.f.', 'Round Lab', 'Clinique', 'Carolina Herrera', 'eos', 'Numbuzin',
+              'Gisou', 'Lemme', 'Parfums de Marly', 'Ariana Grande', 'Caraway', 'Scrub Daddy', 'Dr. Althea',
+              'The Pink Stuff', 'CAROTE', 'Instax', 'Polaroid', 'Touchland', 'Moira', 'Truly']
 
 EVENTS = ['It Girl Day', 'Charm Bar', 'Christmas in July', 'Bazar Patrio', 'Moms & Mimosas',
           'Pumpkin Painting', 'Gingerbread Painting', 'Christmas Cocktail Party']

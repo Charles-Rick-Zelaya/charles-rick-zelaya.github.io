@@ -59,6 +59,9 @@ def pick_tone(pid, lum):
 
 
 rows = list(csv.DictReader(open(SRC / 'productos.csv', encoding='utf-8')))
+# stores that left CÔS keep their photos in the source folder, but stay out of the site
+gone = sorted({r['tienda'] for r in rows if r['tienda'] not in by_csv})
+rows = [r for r in rows if r['tienda'] in by_csv]
 rows.sort(key=lambda r: r['archivo'])
 OUT_IMG.mkdir(parents=True, exist_ok=True)
 
@@ -105,10 +108,10 @@ for s in S.STORES:
     }.items() if v is not None})
 
 # ---- wall order: a curated opening set, then everything else shuffled so neighbours differ ----------
-OPENING = ['sol-marino-05', 'import-504-01', 'aromatique-04', 'shabby-chic-05', 'glamour-shop-01', 'pontlo-01',
-           'sol-marino-07', 'candelia-01', 'imperio-01', 'de-abolengo-09', 'cherrymint-05', 'pink-stuff-home-01',
-           'soho-shop-04', 'import-504-02', 'cozy-home-deco-03', 'tall-08', 'sol-marino-01', 'sisters-shop-01',
-           'aromatique-01', 'galante-05', 'pontlo-04', 'shabby-chic-03', 'imperio-02', 'zohra-03']
+OPENING = ['sol-marino-05', 'import-504-01', 'aromatique-04', 'de-abolengo-01', 'sisters-shop-06', 'pontlo-01',
+           'sol-marino-07', 'cozy-home-deco-04', 'galante-03', 'de-abolengo-09', 'zohra-04', 'pink-stuff-home-01',
+           'soho-shop-04', 'import-504-02', 'cozy-home-deco-03', 'mix-and-match-01', 'sol-marino-01', 'sisters-shop-01',
+           'aromatique-01', 'galante-05', 'pontlo-04', 'soho-shop-06', 'pink-stuff-home-02', 'zohra-03']
 ids = [p['id'] for p in products]
 missing = [i for i in OPENING if i not in ids]
 assert not missing, missing
@@ -120,12 +123,12 @@ while rest:                                  # greedy: avoid the same store with
     nxt = next((i for i in rest if store_of[i] not in recent), rest[0])
     wall.append(nxt); rest.remove(nxt)
 
-FEATURE = {
-    'joyeria': ['sol-marino-05', 'sol-marino-07', 'de-abolengo-01', 'de-abolengo-09', 'glamour-shop-01', 'sol-marino-01'],
-    'moda': ['shabby-chic-05', 'shabby-chic-03', 'tall-08', 'shop-alice-04', 'shabby-chic-01', 'shop-alice-05'],
-    'belleza': ['import-504-01', 'cherrymint-05', 'import-504-02', 'sisters-shop-01', 'cherrymint-06', 'import-504-03', 'cherrymint-03'],
-    'hogar': ['aromatique-04', 'candelia-01', 'pink-stuff-home-01', 'imperio-01', 'cozy-home-deco-03', 'aromatique-01', 'cozy-home-deco-04'],
-    'ninos': [], 'hallazgos': [],
+FEATURE = {                                  # up to 6 floating cut-outs per category card; [] = show the store names
+    'joyeria': ['sol-marino-05', 'sol-marino-07', 'de-abolengo-01', 'de-abolengo-09', 'soho-shop-03', 'sol-marino-01'],
+    'moda': ['mix-and-match-01'],
+    'belleza': ['import-504-01', 'sisters-shop-06', 'import-504-04', 'sisters-shop-01', 'sisters-shop-02', 'import-504-03'],
+    'hogar': ['aromatique-04', 'cozy-home-deco-01', 'pink-stuff-home-01', 'pink-stuff-home-02', 'cozy-home-deco-03', 'aromatique-01'],
+    'hallazgos': [],
 }
 for cat, lst in FEATURE.items():
     assert all(i in ids for i in lst), (cat, [i for i in lst if i not in ids])
@@ -140,6 +143,11 @@ js = 'window.COS_DATA = ' + json.dumps(data, ensure_ascii=False, separators=(','
 (ROOT / 'js').mkdir(exist_ok=True)
 (ROOT / 'js' / 'catalog.js').write_text(js, encoding='utf-8')
 
+# drop web images that no product points to any more (stores that left)
+used = {f'{p["id"]}-{size}.webp' for p in products for size in SIZES}
+stale = [f for f in OUT_IMG.glob('*.webp') if f.name not in used]
+for f in stale:
+    f.unlink()
 
 
 def inject(html, name, content):
@@ -161,6 +169,10 @@ if index.exists():
     index.write_text(html, encoding='utf-8')
 
 print(f'products {len(products)} | stores {len(stores)} ({sum(1 for s in stores if s["products"])} with photos) | cats {len(cats)}')
+if gone:
+    print(f'skipped {len(gone)} stores no longer listed: {", ".join(gone)}')
+if stale:
+    print(f'removed {len(stale)} stale images from assets/p')
 if not SKIP_IMAGES:
     for size in SIZES:
         print(f'  {size}px: {total_bytes[size] / 1024:.0f} KB total, {total_bytes[size] / 1024 / len(products):.1f} KB avg')

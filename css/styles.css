@@ -284,7 +284,7 @@ body.is-away .brand { transform: translate(-50%, -18px); }
 .roof { width: min(440px, 100%); }
 .roof__top { width: 100%; height: auto; aspect-ratio: 194/72; fill: var(--sage); margin-bottom: 10px; opacity: 0; transform: translateY(-46px) scale(.96); transition: opacity .6s .5s, transform 1.2s var(--ease) .5s; }
 .roof.in .roof__top { opacity: 1; transform: none; }
-.roof__grid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; }
+.roof__grid { display: grid; grid-template-columns: repeat(var(--cols, 9), 1fr); gap: 6px; }
 .rt {
   position: relative; aspect-ratio: 1; border-radius: 30%; background: var(--tile, var(--mist)); color: var(--ink, var(--olive)); overflow: hidden; display: grid; place-items: center;
   font: 400 clamp(.7rem, 1.3vw, 1rem)/1 var(--f-display); opacity: 0; transform: translateY(14px) scale(.7);
